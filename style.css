@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+
+:root{
+  --bg: #f7f7fb;
+  --accent: #21a5c4;
+  --paper: #ffffff;
+  --line: #e2e6ee;
+  --front: #eef1f7;
+  --heart: #ff4b74;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 20%, #ffffff 0%, var(--bg) 55%);
+  font-family: Arial, sans-serif;
+  color: #2b2b2b;
+}
+
+.scene{
+  display: grid;
+  place-items: center;
+  gap: 18px;
+}
+
+.hint{
+  margin: 0;
+  font-size: 14px;
+  opacity: .75;
+}
+
+/* clickable envelope */
+.envelope{
+  all: unset;
+  cursor: pointer;
+  position: relative;
+  width: 260px;
+  height: 170px;
+  display: block;
+  transform: translateZ(0);
+}
+
+.envelope:focus-visible{
+  outline: 3px solid rgba(33,165,196,.35);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* shadow */
+.envelope__shadow{
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 10px;
+  height: 18px;
+  background: rgba(0,0,0,.14);
+  filter: blur(10px);
+  border-radius: 999px;
+  transform: scaleX(.95);
+}
+
+/* back/body */
+.envelope__body{
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+/* front fold */
+.envelope__front{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  background: var(--front);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* top flap */
+.envelope__flap{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  background: #e7ecf5;
+  clip-path: polygon(0 0, 50% 68%, 100% 0);
+  transform-origin: 50% 0%;
+  transform: rotateX(0deg);
+  transition: transform 450ms ease;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* letter */
+.letter{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  height: 120px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  transform: translateY(0);
+  z-index: 2;
+  overflow: visible;
+}
+
+/* heart (made with CSS) */
+.heart{
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  background: var(--heart);
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(255, 75, 116, .35);
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: var(--heart);
+  border-radius: 50%;
+}
+
+.heart::before{ left: -17px; top: 0; }
+.heart::after{ top: -17px; left: 0; }
+
+/* state when opened */
+.envelope.is-open .envelope__flap{
+  transform: rotateX(160deg);
+}
